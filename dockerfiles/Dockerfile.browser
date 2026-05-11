@@ -1,6 +1,6 @@
 # Copyright Radiant Earth Foundation
 
-FROM node:lts-alpine3.18 AS build-step
+FROM node:22-alpine AS build-step
 ARG DYNAMIC_CONFIG=true
 
 WORKDIR /app
@@ -12,7 +12,16 @@ RUN rm config.js
 RUN npm install
 # replace the default config.js with our config file
 COPY ./browser_config.js ./config.js
-RUN \[ "${DYNAMIC_CONFIG}" == "true" \] && sed -i 's/<!-- <script defer="defer" src=".\/config.js"><\/script> -->/<script defer="defer" src=".\/config.js"><\/script>/g' public/index.html
+RUN if [ "${DYNAMIC_CONFIG}" = "true" ]; then \
+      if [ -f index.html ]; then \
+        sed -i 's/<!--RC//;s/RC-->//' index.html; \
+      elif [ -f public/index.html ]; then \
+        sed -i 's/<!-- <script defer="defer" src=".\/config.js"><\/script> -->/<script defer="defer" src=".\/config.js"><\/script>/g' public/index.html; \
+      else \
+        echo "Cannot find stac-browser index.html"; \
+        exit 1; \
+      fi; \
+    fi
 RUN npm run build
 
 

@@ -1,4 +1,4 @@
-module.exports = {
+export default {
     catalogUrl: "http://0.0.0.0:8081",
     catalogTitle: "eoAPI STAC Browser",
     allowExternalAccess: true, // Must be true if catalogUrl is not given
