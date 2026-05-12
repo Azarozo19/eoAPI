@@ -1,0 +1,17 @@
+{
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "id": "company-trial-6-products",
+  "title": "Company Trial (6 Products)",
+  "description": "Trial STAC collection with 6 products.",
+  "license": "proprietary",
+  "extent": {
+    "spatial": {
+      "bbox": [[10.32, 50.51, 14.11, 53.38]]
+    },
+    "temporal": {
+      "interval": [["2018-01-01T00:00:00Z", "2025-12-30T23:59:59Z"]]
+    }
+  },
+  "links": []
+}
