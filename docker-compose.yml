@@ -68,6 +68,9 @@ services:
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
     depends_on:
       - database
+    # Allow containers to access services running on the host (useful for trial assets).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     command:
       bash -c "bash /tmp/scripts/wait-for-it.sh -t 120 -h database -p 5432 && uvicorn titiler.pgstac.main:app  --host 0.0.0.0 --port 8082"
     volumes:
